@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparable Company Analysis Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Comparable Company Analysis Calculator</h1>
+    <p class="intro">
+      Estimate a target company's implied valuation using peer company EV/Revenue, EV/EBITDA, and P/E multiples.
+    </p>
+
+    <section class="card">
+      <h2>Target Company Inputs</h2>
+
+      <label>
+        Target Company / Ticker
+        <input id="targetName" type="text" value="TARGET" />
+      </label>
+
+      <label>
+        Current Share Price
+        <input id="targetCurrentPrice" type="number" step="0.01" value="40.00" />
+      </label>
+
+      <label>
+        Diluted Shares Outstanding
+        <input id="targetShares" type="number" value="100000000" />
+      </label>
+
+      <label>
+        Target Net Debt
+        <input id="targetNetDebt" type="number" value="250000000" />
+      </label>
+
+      <label>
+        Target Revenue
+        <input id="targetRevenue" type="number" value="1600000000" />
+      </label>
+
+      <label>
+        Target EBITDA
+        <input id="targetEbitda" type="number" value="280000000" />
+      </label>
+
+      <label>
+        Target Net Income
+        <input id="targetNetIncome" type="number" value="150000000" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Peer Company Inputs</h2>
+      <p class="helper">
+        Use simple sample numbers or replace them with public company assumptions. Blank fields are treated as zero.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Peer</th>
+              <th>Market Cap</th>
+              <th>Net Debt</th>
+              <th>Revenue</th>
+              <th>EBITDA</th>
+              <th>Net Income</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input id="peer1Name" type="text" value="Peer A" /></td>
+              <td><input id="peer1MarketCap" type="number" value="5000000000" /></td>
+              <td><input id="peer1NetDebt" type="number" value="600000000" /></td>
+              <td><input id="peer1Revenue" type="number" value="2200000000" /></td>
+              <td><input id="peer1Ebitda" type="number" value="440000000" /></td>
+              <td><input id="peer1NetIncome" type="number" value="250000000" /></td>
+            </tr>
+            <tr>
+              <td><input id="peer2Name" type="text" value="Peer B" /></td>
+              <td><input id="peer2MarketCap" type="number" value="4200000000" /></td>
+              <td><input id="peer2NetDebt" type="number" value="300000000" /></td>
+              <td><input id="peer2Revenue" type="number" value="1800000000" /></td>
+              <td><input id="peer2Ebitda" type="number" value="315000000" /></td>
+              <td><input id="peer2NetIncome" type="number" value="190000000" /></td>
+            </tr>
+            <tr>
+              <td><input id="peer3Name" type="text" value="Peer C" /></td>
+              <td><input id="peer3MarketCap" type="number" value="6500000000" /></td>
+              <td><input id="peer3NetDebt" type="number" value="900000000" /></td>
+              <td><input id="peer3Revenue" type="number" value="2750000000" /></td>
+              <td><input id="peer3Ebitda" type="number" value="550000000" /></td>
+              <td><input id="peer3NetIncome" type="number" value="320000000" /></td>
+            </tr>
+            <tr>
+              <td><input id="peer4Name" type="text" value="Peer D" /></td>
+              <td><input id="peer4MarketCap" type="number" value="3600000000" /></td>
+              <td><input id="peer4NetDebt" type="number" value="500000000" /></td>
+              <td><input id="peer4Revenue" type="number" value="1550000000" /></td>
+              <td><input id="peer4Ebitda" type="number" value="260000000" /></td>
+              <td><input id="peer4NetIncome" type="number" value="160000000" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <label>
+        Valuation Method
+        <select id="valuationMethod">
+          <option value="median" selected>Use median peer multiples</option>
+          <option value="average">Use average peer multiples</option>
+        </select>
+      </label>
+
+      <button onclick="calculateComps()">Calculate Comparable Valuation</button>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="results">
+        <p>Enter target and peer assumptions, then click <strong>Calculate Comparable Valuation</strong>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to Read This</h2>
+      <p>
+        Comparable company analysis estimates what a target company could be worth if the market valued it similarly to selected peers.
+        EV/Revenue is useful when margins differ or earnings are noisy. EV/EBITDA focuses on operating profitability before capital structure.
+        P/E focuses on equity value relative to net income.
+      </p>
+    </section>
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
